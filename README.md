@@ -210,8 +210,8 @@ This intelligent voice assistant handles customer interactions through multiple 
 ### 1. Clone & Configure
 
 ```bash
-git clone https://github.com/yourusername/HardwareStore_VoiceAI.git
-cd HardwareStore_VoiceAI
+git clone https://github.com/p0mmy1978/HardwareStore-UAT.git
+cd HardwareStore-UAT
 
 # Copy example config
 cp appsettings.example.json appsettings.json
@@ -424,7 +424,7 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 ## 📧 Contact
 
 For questions or collaboration opportunities:
-- GitHub Issues: [Project Issues](https://github.com/yourusername/HardwareStore_VoiceAI/issues)
+- GitHub Issues: [Project Issues](https://github.com/p0mmy1978/HardwareStore-UAT/issues)
 - LinkedIn: [Your Profile](https://linkedin.com/in/yourprofile)
 
 ---
