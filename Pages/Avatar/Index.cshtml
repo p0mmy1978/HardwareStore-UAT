@@ -1,0 +1,964 @@
+@page
+@model HardwareStore.VoiceAI.Pages.Avatar.IndexModel
+@{
+    ViewData["Title"] = "AI Assistant";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .avatar-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 30px;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .video-wrapper {
+            position: relative;
+            background: #000;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        #avatarVideo {
+            width: 100%;
+            height: auto;
+            display: block;
+            min-height: 480px;
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+        }
+
+        .status-overlay {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status-indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #6b7280;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .status-indicator.connecting {
+            background: #f59e0b;
+        }
+
+        .status-indicator.connected {
+            background: #10b981;
+        }
+
+        .status-indicator.error {
+            background: #ef4444;
+        }
+
+        @@keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .control-btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .control-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-connect {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-connect:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-disconnect {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+        }
+
+        .btn-mic {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+        }
+
+        .btn-mic.muted {
+            background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+        }
+
+        .info-panel {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .info-panel h5 {
+            color: #1e293b;
+            margin-bottom: 15px;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .info-value {
+            color: #1e293b;
+            font-weight: 600;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #1e293b;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .welcome-message {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 600;
+            padding: 30px;
+            z-index: 1;
+            display: block;
+        }
+
+        .welcome-message.hidden {
+            display: none;
+        }
+
+        .header p {
+            color: #64748b;
+            font-size: 1.1rem;
+        }
+
+        .error-message {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .transcript-panel {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .transcript-item {
+            padding: 8px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .transcript-item.user {
+            color: #3b82f6;
+        }
+
+        .transcript-item.assistant {
+            color: #8b5cf6;
+        }
+    </style>
+</head>
+<body>
+    <div class="avatar-container">
+        <div class="header">
+            <h1><i class="bi bi-robot"></i> AI Assistant</h1>
+            <p>Talk with our hardware store AI assistant</p>
+        </div>
+
+        <div class="error-message" id="errorMessage"></div>
+
+        <div class="video-wrapper">
+            <video id="avatarVideo" autoplay playsinline></video>
+            <div class="welcome-message" id="welcomeMessage">
+                Bob's Hardware Store<br>Press Start Session to speak with Bob
+            </div>
+            <div class="status-overlay">
+                <div class="status-indicator" id="statusIndicator"></div>
+                <span id="statusText">Disconnected</span>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="control-btn btn-connect" id="connectBtn">
+                <i class="bi bi-play-circle"></i> Start Session
+            </button>
+            <button class="control-btn btn-disconnect" id="disconnectBtn" disabled>
+                <i class="bi bi-stop-circle"></i> End Session
+            </button>
+            <button class="control-btn btn-mic" id="micBtn" disabled>
+                <i class="bi bi-mic"></i> Microphone On
+            </button>
+        </div>
+
+        <div class="info-panel">
+            <h5><i class="bi bi-info-circle"></i> Session Information</h5>
+            <div class="info-item">
+                <span class="info-label">Store Name:</span>
+                <span class="info-value" id="storeName">Loading...</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Connection Status:</span>
+                <span class="info-value" id="connectionStatus">Not connected</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Microphone:</span>
+                <span class="info-value" id="micStatus">Not active</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Video Status:</span>
+                <span class="info-value" id="videoStatus">No video</span>
+            </div>
+        </div>
+
+        <div class="transcript-panel" id="transcriptPanel" style="display: none;">
+            <h5><i class="bi bi-chat-dots"></i> Conversation</h5>
+            <div id="transcriptContent"></div>
+        </div>
+    </div>
+
+    <script>
+        // Avatar session manager
+        class AvatarSession {
+            constructor() {
+                this.ws = null;
+                this.pc = null;
+                this.audioStream = null;
+                this.config = null;
+                this.sessionConfig = null;
+                this.isMuted = false;
+                this.isConnected = false;
+                this.audioContext = null;
+                this.audioWorklet = null;
+                this.audioOutputNode = null;
+                this.audioQueue = [];
+                this.micProcessor = null;
+                this.micSource = null;
+                this.audioPlaybackTimer = null;
+                this.audioOutputNode = null;
+                this.audioQueue = [];
+                this.audioPlaybackTimer = null;
+
+                // Session tracking
+                this.sessionId = this.generateSessionId();
+                this.sessionStarted = false;
+                this.currentUserTranscript = '';
+                this.currentAssistantTranscript = '';
+            }
+
+            generateSessionId() {
+                return 'avatar-' + Date.now() + '-' + Math.random().toString(36).substring(2, 15);
+            }
+
+            async initialize() {
+                try {
+                    // Fetch configuration from server
+                    const configResponse = await fetch('/api/avatar/config');
+                    if (!configResponse.ok) throw new Error('Failed to fetch configuration');
+                    this.config = await configResponse.json();
+
+                    // Fetch session configuration
+                    const sessionResponse = await fetch('/api/avatar/session-config');
+                    if (!sessionResponse.ok) throw new Error('Failed to fetch session configuration');
+                    this.sessionConfig = await sessionResponse.json();
+
+                    // Update UI with store name
+                    document.getElementById('storeName').textContent = this.config.storeName;
+
+                    return true;
+                } catch (error) {
+                    this.showError('Initialization failed: ' + error.message);
+                    return false;
+                }
+            }
+
+            async connect() {
+                try {
+                    this.updateStatus('connecting', 'Connecting...');
+
+                    // Start session tracking
+                    await this.startSessionTracking();
+
+                    // Request microphone access
+                    this.audioStream = await navigator.mediaDevices.getUserMedia({
+                        audio: {
+                            echoCancellation: true,
+                            noiseSuppression: true,
+                            autoGainControl: true,
+                            sampleRate: 24000
+                        }
+                    });
+
+                    document.getElementById('micStatus').textContent = 'Active';
+
+                    await this.ensureAudioContext();
+
+                    // Connect WebSocket to server proxy (which handles Azure authentication)
+                    console.log('Connecting to WebSocket proxy:', this.config.wsUrl);
+                    this.ws = new WebSocket(this.config.wsUrl);
+
+                    this.ws.onopen = () => this.onWebSocketOpen();
+                    this.ws.onmessage = (event) => this.onWebSocketMessage(event);
+                    this.ws.onerror = (error) => this.onWebSocketError(error);
+                    this.ws.onclose = () => this.onWebSocketClose();
+
+                } catch (error) {
+                    this.showError('Connection failed: ' + error.message);
+                    this.updateStatus('error', 'Connection failed');
+                    this.disconnect();
+                }
+            }
+
+            async onWebSocketOpen() {
+                console.log('WebSocket connected to proxy, forwarding to Azure Voice Live');
+
+                await this.setupAudioStreaming();
+
+                this.sendMessage(this.sessionConfig);
+            }
+
+            async setupAudioStreaming() {
+                try {
+                    await this.ensureAudioContext();
+
+                    const source = this.audioContext.createMediaStreamSource(this.audioStream);
+                    this.micSource = source;
+
+                    const processor = this.audioContext.createScriptProcessor(4096, 1, 1);
+                    this.micProcessor = processor;
+
+                    processor.onaudioprocess = (e) => {
+                        if (this.isMuted || !this.isConnected) return;
+
+                        const inputData = e.inputBuffer.getChannelData(0);
+
+                        // Convert Float32Array to Int16Array (PCM16)
+                        const pcm16 = new Int16Array(inputData.length);
+                        for (let i = 0; i < inputData.length; i++) {
+                            const s = Math.max(-1, Math.min(1, inputData[i]));
+                            pcm16[i] = s < 0 ? s * 0x8000 : s * 0x7FFF;
+                        }
+
+                        // Convert to base64 and send
+                        const base64Audio = this.arrayBufferToBase64(pcm16.buffer);
+                        this.sendMessage({
+                            type: 'input_audio_buffer.append',
+                            audio: base64Audio
+                        });
+
+                        const outputBuffer = e.outputBuffer.getChannelData(0);
+                        outputBuffer.fill(0);
+                    };
+
+                    source.connect(processor);
+                    processor.connect(this.audioContext.destination);
+
+                    this.isConnected = true;
+                    this.updateStatus('connected', 'Connected - Ready to talk');
+                    document.getElementById('connectionStatus').textContent = 'Connected';
+                    document.getElementById('connectBtn').disabled = true;
+                    document.getElementById('disconnectBtn').disabled = false;
+                    document.getElementById('micBtn').disabled = false;
+                    document.getElementById('welcomeMessage').classList.add('hidden');
+
+                } catch (error) {
+                    console.error('Audio streaming setup failed:', error);
+                    this.showError('Audio setup failed: ' + error.message);
+                }
+            }
+
+            async onWebSocketMessage(event) {
+                try {
+                    const message = JSON.parse(event.data);
+                    console.log('📨 WebSocket message received:', message.type, message);
+
+                    switch (message.type) {
+                        case 'session.created':
+                            console.log('Session created:', message.session);
+                            break;
+
+                        case 'session.updated':
+                            console.log('Session updated');
+                            break;
+
+                        case 'response.audio.delta':
+                            this.handleAudioDelta(message);
+                            break;
+
+                        case 'response.audio_transcript.delta':
+                            // Transcript of AI response - accumulate deltas
+                            if (message.delta) {
+                                this.addTranscript('assistant', message.delta);
+                                this.currentAssistantTranscript += message.delta;
+                            }
+                            break;
+
+                        case 'response.audio_transcript.done':
+                            // AI response transcript complete - send accumulated text
+                            if (this.currentAssistantTranscript) {
+                                await this.trackMessage();
+                                await this.addToSummary('Assistant: ' + this.currentAssistantTranscript);
+                                this.currentAssistantTranscript = '';
+                            }
+                            break;
+
+                        case 'conversation.item.input_audio_transcription.completed':
+                            // User's speech transcribed - complete message
+                            if (message.transcript) {
+                                this.addTranscript('user', message.transcript);
+                                await this.trackMessage();
+                                await this.addToSummary('User: ' + message.transcript);
+                            }
+                            break;
+
+                        case 'response.function_call_arguments.done':
+                            console.log('🔧 FUNCTION CALLED:', message.name);
+                            console.log('🔧 Function arguments:', message.arguments);
+
+                            // Execute the function against backend API
+                            await this.executeFunction(message.call_id, message.name, message.arguments);
+                            break;
+
+                        case 'error':
+                            console.error('Server error:', message);
+                            this.showError('Server error: ' + (message.error?.message || 'Unknown error'));
+                            break;
+                    }
+                } catch (error) {
+                    console.error('Error processing message:', error);
+                }
+            }
+
+            onWebSocketError(error) {
+                console.error('WebSocket error:', error);
+                this.showError('Connection error occurred');
+                this.updateStatus('error', 'Connection error');
+            }
+
+            onWebSocketClose() {
+                console.log('WebSocket closed');
+                this.updateStatus('error', 'Disconnected');
+                this.isConnected = false;
+                document.getElementById('connectionStatus').textContent = 'Disconnected';
+            }
+
+            async executeFunction(callId, functionName, argsString) {
+                try {
+                    console.log(`🔧 Executing function: ${functionName}`);
+
+                    // Track function call
+                    await this.trackFunction(functionName);
+
+                    // Parse arguments
+                    const args = JSON.parse(argsString || '{}');
+
+                    let apiUrl = '';
+                    let requestBody = {};
+
+                    // Map function name to API endpoint
+                    switch (functionName) {
+                        case 'search_inventory':
+                            apiUrl = '/api/avatar/functions/search-inventory';
+                            requestBody = { searchTerm: args.search_term };
+                            break;
+
+                        case 'check_store_hours':
+                            apiUrl = '/api/avatar/functions/check-store-hours';
+                            requestBody = { query: args.query };
+                            break;
+
+                        case 'get_store_info':
+                            apiUrl = '/api/avatar/functions/get-store-info';
+                            requestBody = {};
+                            break;
+
+                        case 'end_call':
+                            console.log('🔚 End call requested by AI');
+                            this.disconnect();
+                            return;
+
+                        default:
+                            console.warn(`Unknown function: ${functionName}`);
+                            return;
+                    }
+
+                    // Call backend API
+                    console.log(`📤 Calling ${apiUrl} with:`, requestBody);
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(requestBody)
+                    });
+
+                    const result = await response.json();
+                    console.log(`📥 Function result:`, result);
+
+                    // Format result for AI
+                    let output = '';
+                    if (result.success) {
+                        if (result.results) {
+                            // Inventory search results
+                            output = JSON.stringify(result.results, null, 2);
+                        } else if (result.result) {
+                            // Store hours or store info
+                            output = result.result;
+                        } else {
+                            output = JSON.stringify(result);
+                        }
+                    } else {
+                        output = `Error: ${result.error || 'Unknown error'}`;
+                    }
+
+                    // Send result back to AI via conversation.item.create
+                    this.sendMessage({
+                        type: 'conversation.item.create',
+                        item: {
+                            type: 'function_call_output',
+                            call_id: callId,
+                            output: output
+                        }
+                    });
+
+                    // Trigger AI response
+                    this.sendMessage({
+                        type: 'response.create'
+                    });
+
+                    console.log('✅ Function result sent to AI');
+
+                } catch (error) {
+                    console.error('❌ Function execution error:', error);
+
+                    // Send error to AI
+                    this.sendMessage({
+                        type: 'conversation.item.create',
+                        item: {
+                            type: 'function_call_output',
+                            call_id: callId,
+                            output: `Error executing function: ${error.message}`
+                        }
+                    });
+                }
+            }
+
+            // Session tracking methods
+            async startSessionTracking() {
+                if (this.sessionStarted) return;
+
+                try {
+                    const userIdentifier = this.getUserIdentifier();
+                    const browserInfo = navigator.userAgent.substring(0, 200);
+
+                    const response = await fetch('/api/avatar/session/start', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            sessionId: this.sessionId,
+                            userIdentifier: userIdentifier,
+                            browserInfo: browserInfo
+                        })
+                    });
+
+                    if (response.ok) {
+                        this.sessionStarted = true;
+                        console.log('🎭 Session tracking started:', this.sessionId);
+                    }
+                } catch (error) {
+                    console.error('Failed to start session tracking:', error);
+                }
+            }
+
+            async trackFunction(functionName) {
+                if (!this.sessionStarted) return;
+
+                try {
+                    await fetch('/api/avatar/session/track-function', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            sessionId: this.sessionId,
+                            functionName: functionName
+                        })
+                    });
+                } catch (error) {
+                    console.error('Failed to track function:', error);
+                }
+            }
+
+            async trackMessage() {
+                if (!this.sessionStarted) return;
+
+                try {
+                    await fetch('/api/avatar/session/track-message', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            sessionId: this.sessionId
+                        })
+                    });
+                } catch (error) {
+                    console.error('Failed to track message:', error);
+                }
+            }
+
+            async addToSummary(text) {
+                if (!this.sessionStarted || !text) return;
+
+                try {
+                    await fetch('/api/avatar/session/add-summary', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            sessionId: this.sessionId,
+                            text: text
+                        })
+                    });
+                } catch (error) {
+                    console.error('Failed to add to summary:', error);
+                }
+            }
+
+            async endSessionTracking(outcome) {
+                if (!this.sessionStarted) return;
+
+                try {
+                    await fetch('/api/avatar/session/end', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            sessionId: this.sessionId,
+                            outcome: outcome || 'Disconnected'
+                        })
+                    });
+
+                    this.sessionStarted = false;
+                    console.log('🎭 Session tracking ended:', this.sessionId);
+                } catch (error) {
+                    console.error('Failed to end session tracking:', error);
+                }
+            }
+
+            getUserIdentifier() {
+                // Use IP address or a unique identifier
+                // For now, use a combination of browser info and timestamp
+                const stored = sessionStorage.getItem('avatar_user_id');
+                if (stored) return stored;
+
+                const userId = 'user-' + Date.now().toString(36);
+                sessionStorage.setItem('avatar_user_id', userId);
+                return userId;
+            }
+
+            toggleMute() {
+                this.isMuted = !this.isMuted;
+                const micBtn = document.getElementById('micBtn');
+
+                if (this.isMuted) {
+                    micBtn.classList.add('muted');
+                    micBtn.innerHTML = '<i class="bi bi-mic-mute"></i> Microphone Off';
+                    document.getElementById('micStatus').textContent = 'Muted';
+                } else {
+                    micBtn.classList.remove('muted');
+                    micBtn.innerHTML = '<i class="bi bi-mic"></i> Microphone On';
+                    document.getElementById('micStatus').textContent = 'Active';
+                }
+            }
+
+            disconnect() {
+                this.isConnected = false;
+
+                // End session tracking
+                this.endSessionTracking('Completed');
+
+                // Close WebSocket
+                if (this.ws) {
+                    this.ws.close();
+                    this.ws = null;
+                }
+
+                // Close WebRTC connection
+                if (this.pc) {
+                    this.pc.close();
+                    this.pc = null;
+                }
+
+                // Stop audio stream
+                if (this.audioStream) {
+                    this.audioStream.getTracks().forEach(track => track.stop());
+                    this.audioStream = null;
+                }
+
+                // Close audio context
+                if (this.audioContext) {
+                    this.audioContext.close();
+                    this.audioContext = null;
+                }
+
+                this.audioQueue = [];
+                if (this.audioOutputNode) {
+                    this.audioOutputNode.disconnect();
+                    this.audioOutputNode = null;
+                }
+                if (this.micProcessor) {
+                    this.micProcessor.disconnect();
+                    this.micProcessor = null;
+                }
+                if (this.micSource) {
+                    this.micSource.disconnect();
+                    this.micSource = null;
+                }
+
+                // Reset video
+                const videoElement = document.getElementById('avatarVideo');
+                videoElement.srcObject = null;
+
+                // Reset UI
+                this.updateStatus('error', 'Disconnected');
+                document.getElementById('connectionStatus').textContent = 'Not connected';
+                document.getElementById('micStatus').textContent = 'Not active';
+                document.getElementById('videoStatus').textContent = 'No video';
+                document.getElementById('connectBtn').disabled = false;
+                document.getElementById('disconnectBtn').disabled = true;
+                document.getElementById('micBtn').disabled = true;
+                document.getElementById('welcomeMessage').classList.remove('hidden');
+            }
+
+            sendMessage(message) {
+                if (this.ws && this.ws.readyState === WebSocket.OPEN) {
+                    this.ws.send(JSON.stringify(message));
+                }
+            }
+
+            updateStatus(state, text) {
+                const indicator = document.getElementById('statusIndicator');
+                const statusText = document.getElementById('statusText');
+
+                indicator.className = 'status-indicator ' + state;
+                statusText.textContent = text;
+            }
+
+            showError(message) {
+                const errorDiv = document.getElementById('errorMessage');
+                errorDiv.textContent = message;
+                errorDiv.style.display = 'block';
+
+                setTimeout(() => {
+                    errorDiv.style.display = 'none';
+                }, 5000);
+            }
+
+            addTranscript(speaker, text) {
+                const panel = document.getElementById('transcriptPanel');
+                const content = document.getElementById('transcriptContent');
+
+                panel.style.display = 'block';
+
+                const item = document.createElement('div');
+                item.className = 'transcript-item ' + speaker;
+                item.innerHTML = `<strong>${speaker === 'user' ? 'You' : 'Assistant'}:</strong> ${text}`;
+                content.appendChild(item);
+
+                // Scroll to bottom
+                panel.scrollTop = panel.scrollHeight;
+            }
+
+            arrayBufferToBase64(buffer) {
+                let binary = '';
+                const bytes = new Uint8Array(buffer);
+                for (let i = 0; i < bytes.byteLength; i++) {
+                    binary += String.fromCharCode(bytes[i]);
+                }
+                return window.btoa(binary);
+            }
+
+            async ensureAudioContext() {
+                if (!this.audioContext) {
+                    this.audioContext = new (window.AudioContext || window.webkitAudioContext)({
+                        sampleRate: 24000
+                    });
+                }
+
+                if (this.audioContext.state === 'suspended') {
+                    await this.audioContext.resume();
+                }
+
+                if (!this.audioOutputNode) {
+                    const bufferSize = 4096;
+                    this.audioOutputNode = this.audioContext.createScriptProcessor(bufferSize, 1, 1);
+                    this.audioOutputNode.onaudioprocess = (event) => {
+                        const output = event.outputBuffer.getChannelData(0);
+                        let offset = 0;
+
+                        while (offset < output.length) {
+                            if (!this.audioQueue || this.audioQueue.length === 0) {
+                                for (let i = offset; i < output.length; i++) {
+                                    output[i] = 0;
+                                }
+                                break;
+                            }
+
+                            const chunk = this.audioQueue.shift();
+                            const remaining = output.length - offset;
+                            const toCopy = Math.min(remaining, chunk.length);
+
+                            for (let i = 0; i < toCopy; i++) {
+                                output[offset + i] = chunk[i];
+                            }
+                            offset += toCopy;
+
+                            if (chunk.length > toCopy) {
+                                this.audioQueue.unshift(chunk.slice(toCopy));
+                            }
+                        }
+                    };
+
+                    this.audioOutputNode.connect(this.audioContext.destination);
+                }
+            }
+
+            handleAudioDelta(message) {
+                if (!message.delta) {
+                    return;
+                }
+
+                const decoded = this.base64ToPCM16(message.delta);
+                if (!decoded) {
+                    return;
+                }
+
+                if (!this.audioQueue) {
+                    this.audioQueue = [];
+                }
+                this.audioQueue.push(decoded);
+            }
+
+            base64ToPCM16(base64String) {
+                try {
+                    const binaryString = window.atob(base64String);
+                    const len = binaryString.length;
+                    const buffer = new ArrayBuffer(len);
+                    const view = new Uint8Array(buffer);
+
+                    for (let i = 0; i < len; i++) {
+                        view[i] = binaryString.charCodeAt(i);
+                    }
+
+                    const dataView = new DataView(buffer);
+                    const float32 = new Float32Array(len / 2);
+
+                    for (let i = 0; i < len; i += 2) {
+                        const int16 = dataView.getInt16(i, true);
+                        float32[i / 2] = int16 / 32768;
+                    }
+
+                    return float32;
+                } catch (error) {
+                    console.error('Audio decode error:', error);
+                    return null;
+                }
+            }
+        }
+
+        // Initialize the avatar session
+        let avatarSession = null;
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            avatarSession = new AvatarSession();
+            const initialized = await avatarSession.initialize();
+
+            if (!initialized) {
+                document.getElementById('connectBtn').disabled = true;
+            }
+
+            // Event listeners
+            document.getElementById('connectBtn').addEventListener('click', async () => {
+                await avatarSession.connect();
+            });
+
+            document.getElementById('disconnectBtn').addEventListener('click', () => {
+                avatarSession.disconnect();
+            });
+
+            document.getElementById('micBtn').addEventListener('click', () => {
+                avatarSession.toggleMute();
+            });
+        });
+    </script>
+</body>
+</html>

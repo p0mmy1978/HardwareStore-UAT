@@ -1,0 +1,288 @@
+@page
+@model HardwareStore.VoiceAI.Pages.Logs.IndexModel
+@{
+    ViewData["Title"] = "Application Logs";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .navbar-brand {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/CDR/Dashboard">
+                <i class="fas fa-phone-alt"></i> CDR Portal
+            </a>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/CDR/Dashboard">
+                            <i class="fas fa-list"></i> Call Records
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/AvatarSessions/Dashboard">
+                            <i class="fas fa-video"></i> Avatar Sessions
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/CDR/BotConfig">
+                            <i class="fas fa-robot"></i> Bot Configuration
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/Logs">
+                            <i class="fas fa-file-alt"></i> Application Logs
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Avatar" target="_blank">
+                            <i class="fas fa-video"></i> AI Avatar
+                        </a>
+                    </li>
+                </ul>
+                <div class="navbar-nav ms-auto">
+                    <span class="navbar-text me-3">
+                        Welcome, @User.Identity?.Name
+                    </span>
+                    <form method="post" asp-page="/Login" asp-page-handler="Logout" class="d-inline">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-outline-light btn-sm">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+<div class="container-fluid mt-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2><i class="fas fa-file-alt"></i> Application Logs</h2>
+            <p class="text-muted">View and search application log files</p>
+        </div>
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="fas fa-exclamation-circle"></i> <strong>Error:</strong> @Model.ErrorMessage
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="row">
+        <!-- Log Files List -->
+        <div class="col-md-3 mb-4">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="fas fa-folder-open"></i> Log Files</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="list-group list-group-flush" style="max-height: 600px; overflow-y: auto;">
+                        @if (Model.LogFiles.Count == 0)
+                        {
+                            <div class="list-group-item text-muted">
+                                <i class="fas fa-info-circle"></i> No log files found
+                            </div>
+                        }
+                        else
+                        {
+                            @foreach (var logFile in Model.LogFiles)
+                            {
+                                var isSelected = logFile.FileName == Model.SelectedFile;
+                                <a href="?selectedFile=@Uri.EscapeDataString(logFile.FileName)"
+                                   class="list-group-item list-group-item-action @(isSelected ? "active" : "")">
+                                    <div class="d-flex w-100 justify-content-between">
+                                        <h6 class="mb-1">
+                                            <i class="fas fa-file-alt"></i>
+                                            @logFile.Date.ToString("MMM dd, yyyy")
+                                        </h6>
+                                        <small>@logFile.SizeFormatted</small>
+                                    </div>
+                                    <small class="text-truncate d-block">@logFile.FileName</small>
+                                </a>
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Log Viewer -->
+        <div class="col-md-9">
+            @if (!string.IsNullOrWhiteSpace(Model.SelectedFile))
+            {
+                <div class="card">
+                    <div class="card-header bg-dark text-white">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">
+                                <i class="fas fa-terminal"></i> @Model.SelectedFile
+                            </h5>
+                            <a href="?handler=Download&fileName=@Uri.EscapeDataString(Model.SelectedFile)"
+                               class="btn btn-sm btn-light">
+                                <i class="fas fa-download"></i> Download
+                            </a>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <!-- Filters -->
+                        <form method="get" class="mb-3">
+                            <input type="hidden" name="selectedFile" value="@Model.SelectedFile" />
+
+                            <div class="row g-2">
+                                <div class="col-md-3">
+                                    <select name="levelFilter" class="form-select form-select-sm" onchange="this.form.submit()">
+                                        <option value="">All Levels</option>
+                                        <option value="INF" selected="@(Model.LevelFilter == "INF")">INFO</option>
+                                        <option value="WRN" selected="@(Model.LevelFilter == "WRN")">WARNING</option>
+                                        <option value="ERR" selected="@(Model.LevelFilter == "ERR")">ERROR</option>
+                                        <option value="DBG" selected="@(Model.LevelFilter == "DBG")">DEBUG</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <select name="maxLines" class="form-select form-select-sm" onchange="this.form.submit()">
+                                        <option value="100" selected="@(Model.MaxLines == 100)">100 lines</option>
+                                        <option value="500" selected="@(Model.MaxLines == 500)">500 lines</option>
+                                        <option value="1000" selected="@(Model.MaxLines == 1000)">1000 lines</option>
+                                        <option value="5000" selected="@(Model.MaxLines == 5000)">5000 lines</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-5">
+                                    <input type="text" name="searchText" class="form-control form-control-sm"
+                                           placeholder="Search logs..." value="@Model.SearchText" />
+                                </div>
+                                <div class="col-md-1">
+                                    <button type="submit" class="btn btn-sm btn-primary w-100">
+                                        <i class="fas fa-search"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+
+                        <!-- Log Statistics -->
+                        <div class="row mb-3">
+                            <div class="col-12">
+                                <div class="badge bg-secondary me-2">
+                                    <i class="fas fa-list"></i> Showing @Model.LogEntries.Count entries
+                                </div>
+                                @if (!string.IsNullOrWhiteSpace(Model.LevelFilter))
+                                {
+                                    <span class="badge bg-info me-2">
+                                        <i class="fas fa-filter"></i> Level: @Model.LevelFilter
+                                    </span>
+                                }
+                                @if (!string.IsNullOrWhiteSpace(Model.SearchText))
+                                {
+                                    <span class="badge bg-warning text-dark">
+                                        <i class="fas fa-search"></i> Search: @Model.SearchText
+                                    </span>
+                                }
+                            </div>
+                        </div>
+
+                        <!-- Log Entries -->
+                        <div class="log-viewer" style="background-color: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 5px; max-height: 600px; overflow-y: auto; font-family: 'Courier New', monospace; font-size: 13px;">
+                            @if (Model.LogEntries.Count == 0)
+                            {
+                                <div class="text-center text-muted p-4">
+                                    <i class="fas fa-info-circle"></i> No log entries found
+                                </div>
+                            }
+                            else
+                            {
+                                @foreach (var entry in Model.LogEntries)
+                                {
+                                    <div class="log-entry mb-2" style="border-left: 3px solid @GetLevelColor(entry.Level); padding-left: 10px;">
+                                        <div>
+                                            <span class="badge bg-@entry.LevelClass" style="font-size: 10px;">@entry.Level</span>
+                                            <span class="text-muted" style="font-size: 11px;">@entry.Timestamp.ToString("HH:mm:ss")</span>
+                                            <span style="white-space: pre-wrap; word-wrap: break-word;">@entry.Message</span>
+                                        </div>
+                                    </div>
+                                }
+                            }
+                        </div>
+
+                        @if (Model.LogEntries.Count >= Model.MaxLines)
+                        {
+                            <div class="alert alert-info mt-3">
+                                <i class="fas fa-info-circle"></i>
+                                Showing the most recent @Model.MaxLines entries. Increase max lines or download the full file to see more.
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="card">
+                    <div class="card-body text-center p-5">
+                        <i class="fas fa-file-alt fa-4x text-muted mb-3"></i>
+                        <h5 class="text-muted">No log file selected</h5>
+                        <p class="text-muted">Select a log file from the list to view its contents</p>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@functions {
+    private string GetLevelColor(string level)
+    {
+        return level switch
+        {
+            "ERR" or "FTL" => "#dc3545",
+            "WRN" => "#ffc107",
+            "INF" => "#0dcaf0",
+            "DBG" => "#6c757d",
+            _ => "#6c757d"
+        };
+    }
+}
+
+<style>
+    .log-viewer::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    .log-viewer::-webkit-scrollbar-track {
+        background: #2d2d2d;
+    }
+
+    .log-viewer::-webkit-scrollbar-thumb {
+        background: #555;
+        border-radius: 4px;
+    }
+
+    .log-viewer::-webkit-scrollbar-thumb:hover {
+        background: #666;
+    }
+
+    .log-entry {
+        line-height: 1.6;
+    }
+
+    .list-group-item.active {
+        background-color: #0d6efd;
+        border-color: #0d6efd;
+    }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

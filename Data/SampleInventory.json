@@ -1,0 +1,512 @@
+{
+  "inventory": [
+    {
+      "name": "Wood Screws 2-inch",
+      "category": "Fasteners",
+      "aisle": "7",
+      "bay": "B",
+      "quantity": 45,
+      "price": 8.99,
+      "description": "Phillips head wood screws, zinc plated",
+      "brand": "FastCo",
+      "sku": "WS-2-100"
+    },
+    {
+      "name": "Wood Screws 3-inch",
+      "category": "Fasteners",
+      "aisle": "7",
+      "bay": "B",
+      "quantity": 23,
+      "price": 12.99,
+      "description": "Phillips head wood screws, zinc plated",
+      "brand": "FastCo",
+      "sku": "WS-3-100"
+    },
+    {
+      "name": "Deck Screws 2.5-inch",
+      "category": "Fasteners",
+      "aisle": "7",
+      "bay": "C",
+      "quantity": 67,
+      "price": 15.99,
+      "salePrice": 12.99,
+      "description": "Outdoor deck screws, corrosion resistant",
+      "brand": "ProBuild",
+      "sku": "DS-25-50"
+    },
+    {
+      "name": "Drywall Screws 1.25-inch",
+      "category": "Fasteners",
+      "aisle": "7",
+      "bay": "A",
+      "quantity": 89,
+      "price": 6.99,
+      "description": "Fine thread drywall screws",
+      "brand": "FastCo",
+      "sku": "DWS-125-200"
+    },
+    {
+      "name": "Machine Screws 1/4-20",
+      "category": "Fasteners",
+      "aisle": "6",
+      "bay": "A",
+      "quantity": 34,
+      "price": 12.50,
+      "description": "Machine screws with hex nuts",
+      "brand": "Precision",
+      "sku": "MS-1420-25"
+    },
+    {
+      "name": "Common Nails 3-inch",
+      "category": "Fasteners",
+      "aisle": "8",
+      "bay": "A",
+      "quantity": 156,
+      "price": 9.99,
+      "description": "Galvanized common nails, 5 lb box",
+      "brand": "NailPro",
+      "sku": "CN-3-5LB"
+    },
+    {
+      "name": "Finish Nails 2-inch",
+      "category": "Fasteners",
+      "aisle": "8",
+      "bay": "B",
+      "quantity": 78,
+      "price": 7.99,
+      "description": "18-gauge finish nails, 1 lb box",
+      "brand": "NailPro",
+      "sku": "FN-2-1LB"
+    },
+    {
+      "name": "Roofing Nails 1.25-inch",
+      "category": "Fasteners",
+      "aisle": "8",
+      "bay": "C",
+      "quantity": 0,
+      "price": 11.99,
+      "description": "Galvanized roofing nails with large head",
+      "brand": "RoofMaster",
+      "sku": "RN-125-5LB"
+    },
+    {
+      "name": "Cordless Drill 20V",
+      "category": "Tools",
+      "aisle": "3",
+      "bay": "A",
+      "quantity": 8,
+      "price": 129.99,
+      "salePrice": 99.99,
+      "description": "20V MAX cordless drill with battery",
+      "brand": "PowerTech",
+      "sku": "CD-20V-KIT"
+    },
+    {
+      "name": "Drill Bit Set",
+      "category": "Tools",
+      "aisle": "3",
+      "bay": "B",
+      "quantity": 15,
+      "price": 24.99,
+      "description": "29-piece drill and driver bit set",
+      "brand": "BitMaster",
+      "sku": "DBS-29PC"
+    },
+    {
+      "name": "Circular Saw 7.25-inch",
+      "category": "Tools",
+      "aisle": "2",
+      "bay": "A",
+      "quantity": 4,
+      "price": 179.99,
+      "description": "15-amp circular saw with carbide blade",
+      "brand": "SawPro",
+      "sku": "CS-725-15A"
+    },
+    {
+      "name": "Hammer 16oz Claw",
+      "category": "Tools",
+      "aisle": "1",
+      "bay": "A",
+      "quantity": 23,
+      "price": 18.99,
+      "description": "Fiberglass handle claw hammer",
+      "brand": "StrikeForce",
+      "sku": "H-16OZ-FG"
+    },
+    {
+      "name": "Screwdriver Set",
+      "category": "Tools",
+      "aisle": "1",
+      "bay": "C",
+      "quantity": 19,
+      "price": 32.99,
+      "description": "8-piece precision screwdriver set",
+      "brand": "TurnTech",
+      "sku": "SDS-8PC"
+    },
+    {
+      "name": "Adjustable Wrench 10-inch",
+      "category": "Tools",
+      "aisle": "1",
+      "bay": "D",
+      "quantity": 12,
+      "price": 16.99,
+      "description": "Chrome-plated adjustable wrench",
+      "brand": "GripMaster",
+      "sku": "AW-10-CHR"
+    },
+    {
+      "name": "Needle Nose Pliers",
+      "category": "Tools",
+      "aisle": "1",
+      "bay": "E",
+      "quantity": 17,
+      "price": 14.99,
+      "description": "6-inch needle nose pliers with wire cutter",
+      "brand": "PliersPlus",
+      "sku": "NNP-6-WC"
+    },
+    {
+      "name": "Level 24-inch",
+      "category": "Tools",
+      "aisle": "2",
+      "bay": "C",
+      "quantity": 9,
+      "price": 29.99,
+      "description": "Aluminum frame level with magnetic base",
+      "brand": "TrueLevel",
+      "sku": "L-24-MAG"
+    },
+    {
+      "name": "Door Hinges 3.5-inch",
+      "category": "Hardware",
+      "aisle": "5",
+      "bay": "A",
+      "quantity": 24,
+      "price": 8.99,
+      "description": "Brass-plated door hinges, pair",
+      "brand": "HingeCraft",
+      "sku": "DH-35-BP"
+    },
+    {
+      "name": "Cabinet Hinges Soft-Close",
+      "category": "Hardware",
+      "aisle": "5",
+      "bay": "B",
+      "quantity": 36,
+      "price": 12.99,
+      "description": "European-style soft-close cabinet hinges",
+      "brand": "CabinetPro",
+      "sku": "CH-SC-EUR"
+    },
+    {
+      "name": "Deadbolt Lock",
+      "category": "Hardware",
+      "aisle": "4",
+      "bay": "A",
+      "quantity": 7,
+      "price": 45.99,
+      "description": "Single cylinder deadbolt, satin nickel",
+      "brand": "SecureLock",
+      "sku": "DB-SC-SN"
+    },
+    {
+      "name": "Door Knob Set",
+      "category": "Hardware",
+      "aisle": "4",
+      "bay": "B",
+      "quantity": 11,
+      "price": 28.99,
+      "description": "Passage door knob set, antique brass",
+      "brand": "HandleMaster",
+      "sku": "DKS-PASS-AB"
+    },
+    {
+      "name": "Cabinet Pulls 5-inch",
+      "category": "Hardware",
+      "aisle": "5",
+      "bay": "C",
+      "quantity": 48,
+      "price": 4.99,
+      "description": "Brushed nickel cabinet pulls, 10-pack",
+      "brand": "PullCraft",
+      "sku": "CP-5-BN-10"
+    },
+    {
+      "name": "Electrical Wire 12-gauge",
+      "category": "Electrical",
+      "aisle": "9",
+      "bay": "A",
+      "quantity": 125,
+      "price": 89.99,
+      "description": "THHN copper wire, 250 ft roll",
+      "brand": "WirePro",
+      "sku": "EW-12-THHN-250"
+    },
+    {
+      "name": "Light Switch Single-Pole",
+      "category": "Electrical",
+      "aisle": "10",
+      "bay": "A",
+      "quantity": 67,
+      "price": 2.99,
+      "description": "15-amp single-pole light switch, white",
+      "brand": "SwitchMaster",
+      "sku": "LS-SP-15A-WH"
+    },
+    {
+      "name": "GFCI Outlet",
+      "category": "Electrical",
+      "aisle": "10",
+      "bay": "B",
+      "quantity": 23,
+      "price": 18.99,
+      "description": "20-amp GFCI outlet with LED indicator",
+      "brand": "SafeElectric",
+      "sku": "GFCI-20A-LED"
+    },
+    {
+      "name": "LED Bulb 60W Equivalent",
+      "category": "Electrical",
+      "aisle": "11",
+      "bay": "A",
+      "quantity": 89,
+      "price": 3.99,
+      "description": "9W LED bulb, soft white, dimmable",
+      "brand": "BrightLife",
+      "sku": "LED-9W-SW-DIM"
+    },
+    {
+      "name": "Extension Cord 25-foot",
+      "category": "Electrical",
+      "aisle": "11",
+      "bay": "C",
+      "quantity": 14,
+      "price": 22.99,
+      "description": "12-gauge outdoor extension cord",
+      "brand": "PowerCord",
+      "sku": "EC-25-12G-OUT"
+    },
+    {
+      "name": "PVC Pipe 1/2-inch",
+      "category": "Plumbing",
+      "aisle": "12",
+      "bay": "A",
+      "quantity": 78,
+      "price": 3.99,
+      "description": "PVC pipe 1/2-inch x 10 feet",
+      "brand": "FlowMaster",
+      "sku": "PVC-05-10FT"
+    },
+    {
+      "name": "PVC Elbow 90-degree",
+      "category": "Plumbing",
+      "aisle": "12",
+      "bay": "B",
+      "quantity": 156,
+      "price": 1.49,
+      "description": "1/2-inch PVC 90-degree elbow",
+      "brand": "FlowMaster",
+      "sku": "PVC-ELB-05-90"
+    },
+    {
+      "name": "Copper Pipe 3/4-inch",
+      "category": "Plumbing",
+      "aisle": "13",
+      "bay": "A",
+      "quantity": 23,
+      "price": 12.99,
+      "description": "Type L copper pipe, 10 feet",
+      "brand": "CopperFlow",
+      "sku": "CU-075-10FT-L"
+    },
+    {
+      "name": "Pipe Wrench 14-inch",
+      "category": "Plumbing",
+      "aisle": "1",
+      "bay": "F",
+      "quantity": 6,
+      "price": 34.99,
+      "description": "Heavy-duty pipe wrench with jaw capacity",
+      "brand": "PipeGrip",
+      "sku": "PW-14-HD"
+    },
+    {
+      "name": "Toilet Flapper",
+      "category": "Plumbing",
+      "aisle": "13",
+      "bay": "C",
+      "quantity": 45,
+      "price": 8.99,
+      "description": "Universal toilet flapper replacement",
+      "brand": "FlushFix",
+      "sku": "TF-UNIV"
+    },
+    {
+      "name": "2x4 Lumber 8-foot",
+      "category": "Lumber",
+      "aisle": "15",
+      "bay": "A",
+      "quantity": 234,
+      "price": 4.99,
+      "description": "Kiln-dried construction lumber",
+      "brand": "WoodCraft",
+      "sku": "2X4-8FT-KD"
+    },
+    {
+      "name": "2x6 Lumber 10-foot",
+      "category": "Lumber",
+      "aisle": "15",
+      "bay": "B",
+      "quantity": 156,
+      "price": 9.99,
+      "description": "Pressure-treated lumber",
+      "brand": "TreatWood",
+      "sku": "2X6-10FT-PT"
+    },
+    {
+      "name": "Plywood 1/2-inch",
+      "category": "Lumber",
+      "aisle": "16",
+      "bay": "A",
+      "quantity": 45,
+      "price": 34.99,
+      "description": "4x8 plywood sheet, grade A/B",
+      "brand": "SheetCraft",
+      "sku": "PLY-4X8-05-AB"
+    },
+    {
+      "name": "Interior Paint White",
+      "category": "Paint",
+      "aisle": "18",
+      "bay": "A",
+      "quantity": 67,
+      "price": 32.99,
+      "description": "Premium interior latex paint, 1 gallon",
+      "brand": "ColorMaster",
+      "sku": "IP-WHT-1GAL"
+    },
+    {
+      "name": "Exterior Paint Gray",
+      "category": "Paint",
+      "aisle": "18",
+      "bay": "B",
+      "quantity": 23,
+      "price": 42.99,
+      "description": "Weather-resistant exterior paint, 1 gallon",
+      "brand": "WeatherShield",
+      "sku": "EP-GRY-1GAL"
+    },
+    {
+      "name": "Paint Brushes Set",
+      "category": "Paint",
+      "aisle": "19",
+      "bay": "A",
+      "quantity": 34,
+      "price": 16.99,
+      "description": "3-piece synthetic brush set",
+      "brand": "BrushPro",
+      "sku": "PBS-3PC-SYN"
+    },
+    {
+      "name": "Paint Roller Kit",
+      "category": "Paint",
+      "aisle": "19",
+      "bay": "B",
+      "quantity": 28,
+      "price": 12.99,
+      "description": "9-inch roller with tray and covers",
+      "brand": "RollMaster",
+      "sku": "PRK-9-TRAY"
+    },
+    {
+      "name": "Wood Stain Oak",
+      "category": "Paint",
+      "aisle": "18",
+      "bay": "C",
+      "quantity": 19,
+      "price": 18.99,
+      "description": "Oil-based wood stain, 1 quart",
+      "brand": "StainCraft",
+      "sku": "WS-OAK-1QT"
+    },
+    {
+      "name": "Garden Hose 50-foot",
+      "category": "Lawn & Garden",
+      "aisle": "20",
+      "bay": "A",
+      "quantity": 12,
+      "price": 39.99,
+      "description": "Heavy-duty garden hose with nozzle",
+      "brand": "GrowPro",
+      "sku": "GH-50FT-HD"
+    },
+    {
+      "name": "Lawn Fertilizer 20-20-20",
+      "category": "Lawn & Garden",
+      "aisle": "21",
+      "bay": "A",
+      "quantity": 56,
+      "price": 24.99,
+      "description": "All-purpose lawn fertilizer, 25 lb bag",
+      "brand": "GreenGrow",
+      "sku": "LF-202020-25LB"
+    },
+    {
+      "name": "Grass Seed Mix",
+      "category": "Lawn & Garden",
+      "aisle": "21",
+      "bay": "B",
+      "quantity": 23,
+      "price": 18.99,
+      "description": "Sun and shade grass seed, 10 lb bag",
+      "brand": "SeedMaster",
+      "sku": "GSM-SS-10LB"
+    }
+  ],
+  "storeHours": [
+    {
+      "dayOfWeek": "monday",
+      "openTime": "07:00",
+      "closeTime": "20:00",
+      "isClosed": false
+    },
+    {
+      "dayOfWeek": "tuesday",
+      "openTime": "07:00",
+      "closeTime": "20:00",
+      "isClosed": false
+    },
+    {
+      "dayOfWeek": "wednesday",
+      "openTime": "07:00",
+      "closeTime": "20:00",
+      "isClosed": false
+    },
+    {
+      "dayOfWeek": "thursday",
+      "openTime": "07:00",
+      "closeTime": "20:00",
+      "isClosed": false
+    },
+    {
+      "dayOfWeek": "friday",
+      "openTime": "07:00",
+      "closeTime": "20:00",
+      "isClosed": false
+    },
+    {
+      "dayOfWeek": "saturday",
+      "openTime": "08:00",
+      "closeTime": "18:00",
+      "isClosed": false
+    },
+    {
+      "dayOfWeek": "sunday",
+      "openTime": "10:00",
+      "closeTime": "17:00",
+      "isClosed": false
+    }
+  ]
+}

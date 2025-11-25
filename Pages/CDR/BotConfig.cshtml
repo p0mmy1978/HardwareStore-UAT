@@ -1,0 +1,297 @@
+@page
+@model HardwareStore.VoiceAI.Pages.CDR.BotConfigModel
+@{
+    ViewData["Title"] = "Bot Configuration";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .config-section {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .config-label {
+            font-weight: 600;
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+        .config-value {
+            font-size: 1rem;
+            color: #212529;
+            margin-bottom: 15px;
+        }
+        .config-value code {
+            background: #e9ecef;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.95rem;
+        }
+        .instructions-box {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 20px;
+            max-height: 600px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+        .section-header {
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+        .badge-success { background-color: #28a745; }
+        .badge-info { background-color: #17a2b8; }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/CDR/Dashboard">
+                <i class="fas fa-phone-alt"></i> CDR Portal
+            </a>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/CDR/Dashboard">
+                            <i class="fas fa-list"></i> Call Records
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/AvatarSessions/Dashboard">
+                            <i class="fas fa-video"></i> Avatar Sessions
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/CDR/BotConfig">
+                            <i class="fas fa-robot"></i> Bot Configuration
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Logs">
+                            <i class="fas fa-file-alt"></i> Application Logs
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Avatar" target="_blank">
+                            <i class="fas fa-video"></i> AI Avatar
+                        </a>
+                    </li>
+                </ul>
+                <div class="navbar-nav ms-auto">
+                    <span class="navbar-text me-3">
+                        Welcome, @User.Identity?.Name
+                    </span>
+                    <form method="post" asp-page-handler="Logout" class="d-inline">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-outline-light btn-sm">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid mt-4">
+        <div class="mb-3">
+            <a href="/CDR/Dashboard" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </a>
+        </div>
+
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">
+                    <i class="fas fa-robot"></i> Voice AI Bot Configuration
+                </h4>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle"></i> This page displays the current configuration being used by the voice AI bot. All settings are read-only.
+                </div>
+
+                <div class="row">
+                    <!-- Left Column -->
+                    <div class="col-md-6">
+                        <!-- Store Context -->
+                        <div class="config-section">
+                            <h5 class="section-header">
+                                <i class="fas fa-store"></i> Store Context
+                            </h5>
+                            <div class="config-label">Store Name</div>
+                            <div class="config-value"><strong>@Model.StoreName</strong></div>
+
+                            <div class="config-label">Time of Day</div>
+                            <div class="config-value">
+                                <span class="badge badge-info">@Model.TimeOfDay</span>
+                            </div>
+
+                            <div class="config-label">Current Greeting</div>
+                            <div class="config-value"><code>@Model.CurrentGreeting</code></div>
+
+                            <div class="config-label">Current Farewell</div>
+                            <div class="config-value"><code>@Model.CurrentFarewell</code></div>
+                        </div>
+
+                        <!-- Voice Settings -->
+                        <div class="config-section">
+                            <h5 class="section-header">
+                                <i class="fas fa-microphone"></i> Voice Settings
+                            </h5>
+                            <div class="config-label">Voice Name</div>
+                            <div class="config-value"><code>@Model.VoiceName</code></div>
+
+                            <div class="config-label">Voice Type</div>
+                            <div class="config-value"><code>@Model.VoiceType</code></div>
+
+                            <div class="config-label">Temperature</div>
+                            <div class="config-value">
+                                <span class="badge bg-secondary">@Model.VoiceTemperature</span>
+                                <small class="text-muted">(0.0 = deterministic, 1.0 = creative)</small>
+                            </div>
+                        </div>
+
+                        <!-- Audio Configuration -->
+                        <div class="config-section">
+                            <h5 class="section-header">
+                                <i class="fas fa-volume-up"></i> Audio Configuration
+                            </h5>
+                            <div class="config-label">Input Audio Format</div>
+                            <div class="config-value"><code>@Model.InputAudioFormat</code></div>
+
+                            <div class="config-label">Output Audio Format</div>
+                            <div class="config-value"><code>@Model.OutputAudioFormat</code></div>
+
+                            <div class="config-label">Input Sampling Rate</div>
+                            <div class="config-value">
+                                <span class="badge bg-success">@Model.InputAudioSamplingRate Hz</span>
+                            </div>
+                        </div>
+
+                        <!-- Azure Voice Live Settings -->
+                        <div class="config-section">
+                            <h5 class="section-header">
+                                <i class="fas fa-cloud"></i> Azure Voice Live
+                            </h5>
+                            <div class="config-label">Endpoint</div>
+                            <div class="config-value">
+                                <small><code>@Model.AzureVoiceLiveEndpoint</code></small>
+                            </div>
+
+                            <div class="config-label">Model Deployment</div>
+                            <div class="config-value"><code>@Model.VoiceLiveModel</code></div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="col-md-6">
+                        <!-- VAD Settings -->
+                        <div class="config-section">
+                            <h5 class="section-header">
+                                <i class="fas fa-sliders-h"></i> Voice Activity Detection (VAD)
+                            </h5>
+                            <div class="config-label">VAD Type</div>
+                            <div class="config-value"><code>@Model.VadType</code></div>
+
+                            <div class="config-label">Threshold</div>
+                            <div class="config-value">
+                                <span class="badge bg-secondary">@Model.VadThreshold</span>
+                                <small class="text-muted">(detection sensitivity)</small>
+                            </div>
+
+                            <div class="config-label">Prefix Padding</div>
+                            <div class="config-value"><code>@Model.VadPrefixPaddingMs ms</code></div>
+
+                            <div class="config-label">Silence Duration</div>
+                            <div class="config-value"><code>@Model.VadSilenceDurationMs ms</code></div>
+
+                            <div class="config-label">Remove Filler Words</div>
+                            <div class="config-value">
+                                @if (Model.VadRemoveFillerWords)
+                                {
+                                    <span class="badge badge-success">
+                                        <i class="fas fa-check"></i> Enabled
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">
+                                        <i class="fas fa-times"></i> Disabled
+                                    </span>
+                                }
+                            </div>
+
+                            <div class="config-label">Min Speech Duration</div>
+                            <div class="config-value"><code>@Model.VadMinSpeechDurationMs ms</code></div>
+
+                            <div class="config-label">Max Silence for Turn</div>
+                            <div class="config-value"><code>@Model.VadMaxSilenceForTurnMs ms</code></div>
+                        </div>
+
+                        <!-- Audio Processing -->
+                        <div class="config-section">
+                            <h5 class="section-header">
+                                <i class="fas fa-cogs"></i> Audio Processing
+                            </h5>
+                            <div class="config-label">Noise Reduction</div>
+                            <div class="config-value">
+                                <code>@Model.NoiseReductionType</code>
+                            </div>
+
+                            <div class="config-label">Echo Cancellation</div>
+                            <div class="config-value">
+                                <code>@Model.EchoCancellationType</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- System Instructions -->
+                <div class="mt-4">
+                    <div class="config-section">
+                        <h5 class="section-header">
+                            <i class="fas fa-file-code"></i> System Instructions / Prompt
+                        </h5>
+                        <p class="text-muted mb-3">
+                            <small>The complete instructions given to the AI assistant to guide its behavior during calls.</small>
+                        </p>
+                        <div class="instructions-box">@Model.SystemInstructions</div>
+                    </div>
+                </div>
+
+                <!-- Configuration Summary -->
+                <div class="mt-4">
+                    <div class="alert alert-secondary">
+                        <h6 class="mb-2"><i class="fas fa-info-circle"></i> Configuration Summary</h6>
+                        <small>
+                            <strong>@Model.StoreName</strong> voice bot using <strong>@Model.VoiceName</strong> (@Model.VoiceType)
+                            with <strong>@Model.VadType</strong> VAD, <strong>@Model.InputAudioFormat</strong> audio at <strong>@Model.InputAudioSamplingRate Hz</strong>,
+                            greeting: "<strong>@Model.CurrentGreeting</strong>", farewell: "<strong>@Model.CurrentFarewell</strong>"
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

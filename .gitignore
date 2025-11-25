@@ -1,0 +1,18 @@
+bin/
+obj/
+logs/
+*.user
+*.suo
+.vs/
+.vscode/
+*.log
+.env
+appsettings.Development.json
+appsettings.Production.json
+appsettings.json
+
+# Screenshots and test files
+*.PNG
+*.png
+har_keys.txt
+*_keys.txt

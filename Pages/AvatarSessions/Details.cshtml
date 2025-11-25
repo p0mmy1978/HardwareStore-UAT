@@ -1,0 +1,311 @@
+@page "{id?}"
+@model HardwareStore.VoiceAI.Pages.AvatarSessions.DetailsModel
+@{
+    ViewData["Title"] = "Avatar Session Details";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .info-section {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .info-label {
+            font-weight: 600;
+            color: #6c757d;
+            margin-bottom: 5px;
+        }
+        .info-value {
+            font-size: 1.1rem;
+            color: #212529;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/CDR/Dashboard">
+                <i class="fas fa-phone-alt"></i> CDR Portal
+            </a>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/CDR/Dashboard">
+                            <i class="fas fa-list"></i> Call Records
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/AvatarSessions/Dashboard">
+                            <i class="fas fa-video"></i> Avatar Sessions
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/CDR/BotConfig">
+                            <i class="fas fa-robot"></i> Bot Configuration
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Logs">
+                            <i class="fas fa-file-alt"></i> Application Logs
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Avatar" target="_blank">
+                            <i class="fas fa-video"></i> AI Avatar
+                        </a>
+                    </li>
+                </ul>
+                <div class="navbar-nav ms-auto">
+                    <span class="navbar-text me-3">
+                        Welcome, @User.Identity?.Name
+                    </span>
+                    <form method="post" asp-page-handler="Logout" class="d-inline">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-outline-light btn-sm">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="mb-3">
+            <a href="/AvatarSessions/Dashboard" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </a>
+        </div>
+
+        @if (Model.SessionRecord == null)
+        {
+            <div class="alert alert-warning">
+                <i class="fas fa-exclamation-triangle"></i> Avatar session record not found
+            </div>
+        }
+        else
+        {
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-video"></i> Avatar Session Details
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <!-- Left Column -->
+                        <div class="col-md-6">
+                            <div class="info-section">
+                                <h5 class="mb-3"><i class="fas fa-info-circle"></i> Basic Information</h5>
+
+                                <div class="mb-3">
+                                    <div class="info-label">Session ID</div>
+                                    <div class="info-value"><code>@Model.SessionRecord.SessionId</code></div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <div class="info-label">User Identifier</div>
+                                    <div class="info-value">
+                                        <i class="fas fa-user text-primary"></i> @Model.SessionRecord.UserIdentifier
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <div class="info-label">Browser Information</div>
+                                    <div class="info-value" style="font-size: 0.9rem; word-break: break-word;">
+                                        @Model.SessionRecord.BrowserInfo
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <div class="info-label">Session Start Time</div>
+                                    <div class="info-value">
+                                        <i class="fas fa-calendar-alt text-success"></i>
+                                        @Model.SessionRecord.SessionStartTime.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss")
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <div class="info-label">Session End Time</div>
+                                    <div class="info-value">
+                                        @if (Model.SessionRecord.SessionEndTime.HasValue)
+                                        {
+                                            <i class="fas fa-calendar-check text-danger"></i>
+                                            @Model.SessionRecord.SessionEndTime.Value.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss")
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">Not ended</span>
+                                        }
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <div class="info-label">Duration</div>
+                                    <div class="info-value">
+                                        <i class="fas fa-clock text-info"></i>
+                                        @if (Model.SessionRecord.SessionEndTime.HasValue)
+                                        {
+                                            <span>@Model.SessionRecord.Duration.ToString(@"mm\:ss") (minutes:seconds)</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">-</span>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column -->
+                        <div class="col-md-6">
+                            <div class="info-section">
+                                <h5 class="mb-3"><i class="fas fa-chart-line"></i> Session Metrics</h5>
+
+                                <div class="mb-3">
+                                    <div class="info-label">Session Outcome</div>
+                                    <div class="info-value">
+                                        @if (Model.SessionRecord.SessionOutcome.Contains("Completed"))
+                                        {
+                                            <span class="badge bg-success fs-6">@Model.SessionRecord.SessionOutcome</span>
+                                        }
+                                        else if (Model.SessionRecord.SessionOutcome.Contains("Error"))
+                                        {
+                                            <span class="badge bg-danger fs-6">@Model.SessionRecord.SessionOutcome</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-warning fs-6">@Model.SessionRecord.SessionOutcome</span>
+                                        }
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <div class="info-label">Session Status</div>
+                                    <div class="info-value">@Model.SessionRecord.SessionStatus</div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <div class="info-label">Session Established</div>
+                                    <div class="info-value">
+                                        @if (Model.SessionRecord.SessionEstablished)
+                                        {
+                                            <i class="fas fa-check-circle text-success"></i> <span>Yes</span>
+                                        }
+                                        else
+                                        {
+                                            <i class="fas fa-times-circle text-danger"></i> <span>No</span>
+                                        }
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <div class="info-label">Total Messages</div>
+                                    <div class="info-value">
+                                        <span class="badge bg-secondary fs-6">@Model.SessionRecord.MessageCount</span>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <div class="info-label">Function Calls</div>
+                                    <div class="info-value">
+                                        <span class="badge bg-info fs-6">@Model.SessionRecord.FunctionCallCount</span>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <div class="info-label">Connection Quality</div>
+                                    <div class="info-value">
+                                        @if (Model.SessionRecord.ConnectionQuality == "Good")
+                                        {
+                                            <span class="badge bg-success fs-6">Good</span>
+                                        }
+                                        else if (Model.SessionRecord.ConnectionQuality == "Fair")
+                                        {
+                                            <span class="badge bg-warning fs-6">Fair</span>
+                                        }
+                                        else if (Model.SessionRecord.ConnectionQuality == "Poor")
+                                        {
+                                            <span class="badge bg-danger fs-6">Poor</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary fs-6">@Model.SessionRecord.ConnectionQuality</span>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="info-section">
+                                <h5 class="mb-3"><i class="fas fa-signal"></i> Audio Statistics</h5>
+
+                                <div class="mb-3">
+                                    <div class="info-label">Audio Packets Sent</div>
+                                    <div class="info-value">
+                                        <span class="badge bg-primary fs-6">@Model.SessionRecord.AudioPacketsSent</span>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <div class="info-label">Audio Packets Received</div>
+                                    <div class="info-value">
+                                        <span class="badge bg-primary fs-6">@Model.SessionRecord.AudioPacketsReceived</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Functions Called -->
+                    @if (Model.SessionRecord.FunctionsCalled.Any())
+                    {
+                        <div class="info-section mt-3">
+                            <h5 class="mb-3"><i class="fas fa-cogs"></i> Functions Called</h5>
+                            <div class="d-flex flex-wrap gap-2">
+                                @foreach (var function in Model.SessionRecord.FunctionsCalled)
+                                {
+                                    <span class="badge bg-primary">
+                                        <i class="fas fa-function"></i> @function
+                                    </span>
+                                }
+                            </div>
+                        </div>
+                    }
+
+                    <!-- Conversation Summary -->
+                    @if (!string.IsNullOrWhiteSpace(Model.SessionRecord.ConversationSummary))
+                    {
+                        <div class="info-section mt-3">
+                            <h5 class="mb-3"><i class="fas fa-comments"></i> Conversation Summary</h5>
+                            <div class="alert alert-light mb-0" style="white-space: pre-wrap; max-height: 400px; overflow-y: auto;">@Model.SessionRecord.ConversationSummary</div>
+                        </div>
+                    }
+
+                    <!-- Error Message -->
+                    @if (!string.IsNullOrWhiteSpace(Model.SessionRecord.ErrorMessage))
+                    {
+                        <div class="info-section mt-3">
+                            <h5 class="mb-3 text-danger"><i class="fas fa-exclamation-circle"></i> Error Details</h5>
+                            <div class="alert alert-danger mb-0">
+                                @Model.SessionRecord.ErrorMessage
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
